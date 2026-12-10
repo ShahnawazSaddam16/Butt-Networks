@@ -17,16 +17,115 @@ export const metadata = {
   title: "Innovation AI Hackathon",
   description:
     "Innovation AI is a public online hackathon hosted by Butt Networks, January 15–22, 2027. Build and ship an AI-powered product. Open to ages 13+, solo or teams.",
+  keywords: [
+    "AI hackathon",
+    "online hackathon",
+    "Innovation AI",
+    "Butt Networks hackathon",
+    "AI competition",
+    "student hackathon",
+    "global hackathon",
+  ],
   alternates: { canonical: "/hackathon" },
   openGraph: {
     title: "Innovation AI Hackathon | Butt Networks",
     description:
       "A public, online hackathon hosted by Butt Networks. Innovate, build, and ship an AI-powered product, January 15–22, 2027.",
     url: "/hackathon",
+    siteName: "Butt Networks",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/favicon.png",
+        width: 1200,
+        height: 630,
+        alt: "Innovation AI Hackathon by Butt Networks",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Innovation AI Hackathon | Butt Networks",
+    description:
+      "Build and ship an AI-powered product at Innovation AI, January 15–22, 2027.",
+    images: ["/favicon.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
 const DEVPOST = "https://innovation-ai.devpost.com/";
+const PAGE_URL = "https://buttnetworks.com/hackathon";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}/#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://buttnetworks.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Innovation AI Hackathon",
+          item: PAGE_URL,
+        },
+      ],
+    },
+    {
+      "@type": "Event",
+      "@id": `${PAGE_URL}/#event`,
+      name: "Innovation AI Hackathon",
+      description:
+        "A public, online AI hackathon hosted by Butt Networks for participants ages 13 and older.",
+      startDate: "2027-01-15T21:00:00+05:00",
+      endDate: "2027-01-22T21:00:00+05:00",
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+      location: {
+        "@type": "VirtualLocation",
+        url: PAGE_URL,
+      },
+      image: ["https://buttnetworks.com/favicon.png"],
+      organizer: {
+        "@type": "Organization",
+        "@id": "https://buttnetworks.com/#organization",
+        name: "Butt Networks",
+        url: "https://buttnetworks.com",
+      },
+      isAccessibleForFree: true,
+      inLanguage: "en",
+      url: DEVPOST,
+      offers: {
+        "@type": "Offer",
+        url: DEVPOST,
+        availability: "https://schema.org/InStock",
+        price: "0",
+        priceCurrency: "USD",
+        validFrom: "2027-01-15T21:00:00+05:00",
+      },
+      audience: {
+        "@type": "PeopleAudience",
+        requiredMinAge: "13",
+      },
+    },
+  ],
+};
 
 const facts = [
   { label: "Dates", value: "Jan 15 – Jan 22, 2027", note: "PKT / GMT+5" },
@@ -132,6 +231,10 @@ const focus =
 export default function HackathonPage() {
   return (
     <div className={`${inter.className} overflow-x-hidden bg-slate-900 text-white`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero: the only page-load animation lives here */}
       <section className="pt-28 pb-14 sm:pt-32 sm:pb-20">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-14 lg:px-8">
