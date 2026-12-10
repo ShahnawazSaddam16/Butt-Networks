@@ -136,6 +136,7 @@ const jsonLd = {
       url: "https://client-portal.buttnetworks.com/",
       name: "Butt Networks Client Portal",
       applicationCategory: "BusinessApplication",
+      operatingSystem: "Web browser",
       publisher: { "@id": "https://buttnetworks.com/#organization" },
     },
     {
