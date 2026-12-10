@@ -7,7 +7,7 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start -p 3001",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -36,8 +36,8 @@
     "@eslint/eslintrc": "^3.3.4",
     "@tailwindcss/postcss": "^4.2.1",
     "autoprefixer": "^10.4.27",
-    "eslint": "^10.0.2",
-    "eslint-config-next": "16.1.6",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
     "postcss": "^8.5.8",
     "source-map-js": "^1.2.1",
     "tailwindcss": "^4.2.1"
