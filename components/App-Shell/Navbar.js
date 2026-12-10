@@ -24,6 +24,7 @@ const inter = Inter({
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
+  { name: 'Hackathon', href: '/hackathon' },
   { name: 'Projects', href: '/#projects' },
   { name: 'Services', href: '/#services' },
   { name: 'Contact', href: '/contact' },
@@ -37,6 +38,7 @@ const Navbar = () => {
 
 
   return (
+    <>
     <nav className={`${inter.className} bg-slate-900/95 backdrop-blur-md border-b border-slate-800 fixed top-0 left-0 z-50 w-full`}>
       <div className='relative max-w-7xl mx-auto flex items-center justify-between h-20 px-6 lg:px-10'>
         <div className='flex items-center gap-3 cursor-pointer' onClick={()=>{router.push("/")}}>
@@ -52,7 +54,7 @@ const Navbar = () => {
           </span>
         </div>
 
-        <div className='hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2'>
+        <div className='hidden lg:flex items-center gap-6 xl:gap-8 absolute left-1/2 -translate-x-1/2'>
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -103,7 +105,7 @@ const Navbar = () => {
 
       <div
         className={`lg:hidden overflow-hidden transition-all duration-500 ease-in-out ${
-          isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+          isOpen ? 'max-h-[560px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
         <div
@@ -159,8 +161,9 @@ const Navbar = () => {
           </a>
         </div>
       </div>
-      <Header />
     </nav>
+    <Header />
+    </>
   );
 };
 

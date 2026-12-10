@@ -21,6 +21,7 @@ const whatsappNumber = '923004907243';
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
+  { name: 'Hackathon', href: '/hackathon' },
   { name: 'Projects', href: '/#projects' },
   { name: 'Services', href: '/#services' },
   { name: 'Contact', href: '/contact' },
