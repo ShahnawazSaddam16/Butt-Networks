@@ -9,16 +9,10 @@ module.exports = {
 
   additionalPaths: async (config) => [
     {
-      loc: "https://dashboard.wahb.space",
-      changefreq: "weekly",
-      priority: 0.9,
-    },
-    {
       loc: "https://admin-dashboard.buttnetworks.com",
       changefreq: "weekly",
       priority: 0.9,
     },
-    { loc: "https://boltform.wahb.space", changefreq: "weekly", priority: 0.9 },
     {
       loc: "https://key-chains.buttnetworks.com",
       changefreq: "weekly",
