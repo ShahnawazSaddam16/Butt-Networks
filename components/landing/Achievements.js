@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Award, TrendingUp, Users, BadgeCheck, Sparkles, Download } from 'lucide-react';
 import { Sora, Inter } from 'next/font/google';
+import Image from 'next/image';
 
 const sora = Sora({
   subsets: ['latin'],
@@ -144,9 +145,11 @@ const Achievements = () => {
                 <div className='absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-cyan-500/60 rounded-bl-md' />
                 <div className='absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-cyan-500/60 rounded-br-md' />
 
-                <img
+                <Image
                   src='/certificate.png'
                   alt='Certificate awarded to Shahnawaz Saddam Butt'
+                  width={848}
+                  height={600}
                   className='w-full h-auto rounded-lg object-cover'
                 />
              <a href='/certificate.png' download>

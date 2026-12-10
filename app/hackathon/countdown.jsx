@@ -21,9 +21,12 @@ export default function Countdown() {
   const [now, setNow] = useState(null);
 
   useEffect(() => {
-    setNow(Date.now());
+    const start = setTimeout(() => setNow(Date.now()), 0);
     const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(start);
+      clearInterval(id);
+    };
   }, []);
 
   const closed = now !== null && now >= CLOSES;

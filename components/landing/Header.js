@@ -28,14 +28,17 @@ function useAnnouncement(storageKeys, enabled) {
     if (!enabled) return undefined;
     if (storageKeys.some((key) => localStorage.getItem(key) === "true")) return undefined;
 
-    setPhase("in");
+    const startTimer = setTimeout(() => setPhase("in"), 0);
     hideTimer.current = setTimeout(() => {
       storageKeys.forEach((key) => localStorage.setItem(key, "true"));
       setPhase("out");
     }, AUTO_DISMISS_MS);
     removeTimer.current = setTimeout(() => setPhase("hidden"), AUTO_DISMISS_MS + 320);
 
-    return () => clearTimers();
+    return () => {
+      clearTimeout(startTimer);
+      clearTimers();
+    };
   }, [storageKeys, enabled]);
 
   return { phase, dismiss };

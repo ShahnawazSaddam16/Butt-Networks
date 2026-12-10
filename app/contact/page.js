@@ -150,10 +150,10 @@ export default function Contact() {
       <div className='max-w-6xl mx-auto'>
         <div className='text-center max-w-2xl mx-auto'>
           <h2 className={`${sora.className} text-3xl sm:text-4xl font-extrabold`}>
-            Let's Build Something <span className='text-cyan-400'>Great Together</span>
+            Let&apos;s Build Something <span className='text-cyan-400'>Great Together</span>
           </h2>
           <p className='mt-4 text-slate-400'>
-            Tell us about your project and we'll get back to you within one business day.
+            Tell us about your project and we&apos;ll get back to you within one business day.
           </p>
         </div>
 

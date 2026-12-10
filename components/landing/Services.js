@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Inter } from 'next/font/google';
 import {
   Sparkles,
@@ -160,14 +160,9 @@ const categories = [
 ];
 
 const Services = () => {
-  const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(0);
   const prevRef = useRef(null);
   const nextRef = useRef(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const current = categories[active];
 
@@ -212,9 +207,7 @@ const Services = () => {
         </div>
 
         <div
-          className={`relative mt-10 px-6 md:px-12 pb-10 transition-all duration-700 ease-out ${
-            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-          }`}
+          className="relative mt-10 px-6 md:px-12 pb-10 animate-fade-rise"
         >
           <Swiper
             key={current.name}
@@ -224,10 +217,6 @@ const Services = () => {
             breakpoints={{
               640: { slidesPerView: 2 },
               1024: { slidesPerView: 3 },
-            }}
-            navigation={{
-              prevEl: prevRef.current,
-              nextEl: nextRef.current,
             }}
             onBeforeInit={(swiper) => {
               swiper.params.navigation.prevEl = prevRef.current;

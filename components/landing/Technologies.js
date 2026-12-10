@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import {
   SiNextdotjs,
   SiSupabase,
@@ -95,13 +95,8 @@ const technologies = [
 ];
 
 const Technologies = () => {
-  const [mounted, setMounted] = useState(false);
   const prevRef = useRef(null);
   const nextRef = useRef(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
     <section id='technologies' className={`${inter.className} relative bg-slate-900 text-white py-24 overflow-hidden`}>
@@ -126,13 +121,10 @@ const Technologies = () => {
         </div>
 
         <div
-          className={`transition-all duration-700 ease-out ${
-            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-          }`}
+          className="animate-fade-rise"
         >
           <Swiper
             modules={[Navigation]}
-            navigation={{ prevEl: prevRef.current, nextEl: nextRef.current }}
             onBeforeInit={(swiper) => {
               swiper.params.navigation.prevEl = prevRef.current;
               swiper.params.navigation.nextEl = nextRef.current;
