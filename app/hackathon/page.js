@@ -202,6 +202,11 @@ const team = [
     roles: ["Media Director"],
     bio: "Leads media direction, communications, and community outreach for Innovation AI.",
   },
+  {
+    name: "Shumaim Ahsan",
+    roles: ["Media Co-Director"],
+    bio: "Leads media direction with director, communications, and community outreach for Innovation AI.",
+  },
 ];
 
 const initials = (name) =>
