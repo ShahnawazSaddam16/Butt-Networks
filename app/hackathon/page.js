@@ -183,7 +183,7 @@ const team = [
   {
     name: "Shahnawaz Saddam Butt",
     roles: ["President", "Judge"],
-    bio: "Founder & CEO of Butt Networks; Full-Stack Developer (Next.js, React, Node.js, React Native, Groq AI). 37th of 775 at Hack for Humanity 2026; Finalist at USAII Global AI Hackathon 2026.",
+    bio: "Founder & CEO of Butt Networks; Full-Stack Developer (Next.js, React, Node.js, React Native, Groq AI). 37th of 775 at Hack for Humanity 2026; Finalist at USAII Global AI Hackathon 2026 and a freelancer as well.",
     href: "https://shahnawaz.buttnetworks.com/",
   },
   {
