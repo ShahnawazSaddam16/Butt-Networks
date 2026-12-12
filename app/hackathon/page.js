@@ -128,10 +128,49 @@ const jsonLd = {
 };
 
 const facts = [
-  { label: "Dates", value: "Jan 15 – Jan 22, 2027", note: "PKT / GMT+5" },
+  { label: "Dates", value: "Jan 15 – Jan 22, 2027", note: "PKT (UTC+5)" },
   { label: "Format", value: "Online and public", note: "Global, excluding standard exceptions" },
   { label: "Who can join", value: "Ages 13+", note: "Solo or team, beginners welcome" },
-  { label: "Platforms", value: "Mobile and web" },
+  { label: "Focus", value: "Web, mobile, and AI" },
+];
+
+const tracks = [
+  {
+    title: "AI Agents & Autonomous Systems",
+    detail:
+      "Build intelligent AI agents that can independently complete tasks, make decisions, and manage multi-step workflows.",
+    example: "An AI agent that manages a business's daily operations.",
+  },
+  {
+    title: "AI E-Commerce & Retail Technology",
+    detail:
+      "Build intelligent shopping platforms that improve product discovery, customer experiences, and online selling.",
+    example: "An AI shopping assistant that recommends products based on customer requirements.",
+  },
+  {
+    title: "AI ClimateTech & Sustainability",
+    detail:
+      "Use AI to develop software that tackles environmental challenges and promotes sustainable resource management.",
+    example: "An AI-powered waste management and recycling platform.",
+  },
+  {
+    title: "Developer Tools & Everyday Automation",
+    detail:
+      "Build simple AI tools, coding helpers, or automations that save time on everyday work or study tasks.",
+    example: "An AI note summarizer, resume helper, or code explainer.",
+  },
+  {
+    title: "Health, Education & Learning",
+    detail:
+      "Create helpful AI apps that make learning easier, support students, or help people track basic health and wellness.",
+    example: "An AI study quiz generator or a simple wellness tracker.",
+  },
+  {
+    title: "Consumer, Mobile & Creative AI",
+    detail:
+      "Build fun, easy-to-use web or mobile apps using AI for writing, design, travel, or daily life.",
+    example: "A trip planner, recipe generator, or voice-to-notes app.",
+  },
 ];
 
 const milestones = [
@@ -148,20 +187,20 @@ const overallWinners = [
 ];
 
 const specialAwards = [
-  { title: "Best Use of AI", detail: "Smartest and most effective integration of AI" },
-  { title: "Most Creative Idea", detail: "Most original and imaginative project" },
-  { title: "Best Real-World Impact", detail: "Most meaningful solution to a real problem" },
+  { title: "Best Use of AI", detail: "Smartest, most effective, and most reliable integration of AI" },
+  { title: "Most Creative Idea", detail: "Most original and imaginative concept" },
+  { title: "Best Real-World Impact", detail: "Most meaningful solution to a real-world problem" },
 ];
 
 const requirements = [
   { title: "Project name and tagline", detail: "Short name and one-line summary." },
-  { title: "Project description", detail: "Problem solved, target audience, and how it was built." },
+  { title: "Project description", detail: "Problem solved, target audience, how it works, and how it was built." },
   { title: "Working project", detail: "Live demo link (web or app) or a downloadable build judges can test." },
   { title: "Demo video, 3 min max", detail: "Public YouTube or Vimeo video showing the problem, live product, and build." },
-  { title: "Public code repository", detail: "GitHub (or similar) repo with a README explaining how to run it." },
-  { title: "How you used AI", detail: "AI models, APIs, or tools used and the role AI plays." },
-  { title: "Tech stack", detail: "Languages, frameworks, databases, and services used." },
-  { title: "Screenshots", detail: "At least 2 images of the working project." },
+  { title: "Public code repository", detail: "GitHub (or similar) repo with a README explaining how to run it locally." },
+  { title: "How you used AI", detail: "AI models, APIs, or tools used and the role AI plays (also evaluated for Best Use of AI)." },
+  { title: "Tech stack", detail: "Languages, frameworks, databases, and cloud/API services used." },
+  { title: "Screenshots", detail: "At least 2 clear screenshots or UI captures of the working project." },
 ];
 
 const rules = [
@@ -172,11 +211,11 @@ const rules = [
 ];
 
 const criteria = [
-  { title: "Innovation and creativity", detail: "Originality and fresh approach to the problem." },
+  { title: "Innovation & creativity", detail: "Originality, fresh approach, and clear differentiation from existing tools." },
   { title: "Use of AI", detail: "How central and effective AI is. Surface-level AI add-ons score lower." },
   { title: "Technical execution", detail: "Working prototype, clean code, sensible stack, and reliability." },
   { title: "Real-world impact", detail: "Clear target user, practical utility, and potential beyond the event." },
-  { title: "Project explanation", detail: "Clarity of demo video, description, README, and screenshots." },
+  { title: "Presentation & documentation", detail: "Clarity of demo video, Devpost description, README, and screenshots." },
 ];
 
 const team = [
@@ -266,9 +305,9 @@ export default function HackathonPage() {
               className="motion-safe:animate-fade-rise mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
               style={{ animationDelay: "240ms" }}
             >
-              Turn an idea into a working AI-powered product in one week. Build for health, education,
-              productivity, business, or everyday life, using any language, framework, or AI model. All
-              skill levels welcome, solo or in a team.
+              Turn an idea into a working AI-powered product in one week—from autonomous agents and
+              climate or retail tools to everyday web and mobile apps. Any language, framework, or
+              AI model is welcome, solo or in a team.
             </p>
 
             <div
@@ -298,6 +337,7 @@ export default function HackathonPage() {
               style={{ animationDelay: "380ms" }}
             >
               {[
+                ["#tracks", "Tracks"],
                 ["#schedule", "Schedule"],
                 ["#prizes", "Prizes"],
                 ["#requirements", "Requirements"],
@@ -333,10 +373,32 @@ export default function HackathonPage() {
         </div>
       </section>
 
+      {/* Tracks */}
+      <section id="tracks" aria-labelledby="tracks-h" className={section}>
+        <div className={wrap}>
+          <Heading
+            id="tracks-h"
+            title="Tracks & categories"
+            text="Pick any track that fits your idea—from autonomous agents to beginner-friendly everyday AI apps."
+          />
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {tracks.map((t) => (
+              <div key={t.title} className="rounded-2xl border border-slate-800 bg-slate-800/30 p-5">
+                <h3 className={`${sora.className} text-base font-bold text-white`}>{t.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{t.detail}</p>
+                <p className="mt-3 text-xs leading-relaxed text-cyan-300/90">
+                  <span className="font-semibold">Example:</span> {t.example}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Schedule: a real sequence, so it gets a timeline */}
       <section id="schedule" aria-labelledby="schedule-h" className={section}>
         <div className={wrap}>
-          <Heading id="schedule-h" title="Schedule" text="All times are 9:00 PM PKT (GMT+5)." />
+          <Heading id="schedule-h" title="Schedule" text="All times are 9:00 PM PKT (UTC+5)." />
           <ol className="mt-10 grid gap-0 md:grid-cols-4">
             {milestones.map((m, i) => (
               <li key={m.label} className="relative flex gap-4 pb-8 last:pb-0 md:block md:pb-0 md:pr-6">
@@ -416,7 +478,7 @@ export default function HackathonPage() {
 
           <p className="mt-6 inline-flex flex-wrap items-center gap-x-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-sm text-cyan-100">
             <span className="font-semibold">Deadline:</span>
-            Jan 22, 2027 at 9:00 PM PKT
+            Jan 22, 2027 at 9:00 PM PKT (UTC+5)
           </p>
 
           <ul className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2">
