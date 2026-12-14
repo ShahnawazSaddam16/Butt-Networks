@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { Sora, Inter } from "next/font/google";
-import {
-  Award,
-  Check,
-  ExternalLink,
-  Globe,
-  Mail,
-  Phone,
-} from "lucide-react";
+import { Award, Check, ExternalLink, Globe, Mail, Phone } from "lucide-react";
 import Countdown from "./countdown.jsx";
-
-const sora = Sora({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
+import ParticipantCount from "./participant-count.jsx";
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
 
 export const metadata = {
   title: "Innovation AI Hackathon",
@@ -129,8 +130,16 @@ const jsonLd = {
 
 const facts = [
   { label: "Dates", value: "Jan 15 – Jan 22, 2027", note: "PKT (UTC+5)" },
-  { label: "Format", value: "Online and public", note: "Global, excluding standard exceptions" },
-  { label: "Who can join", value: "Ages 13+", note: "Solo or team, beginners welcome" },
+  {
+    label: "Format",
+    value: "Online and public",
+    note: "Global, excluding standard exceptions",
+  },
+  {
+    label: "Who can join",
+    value: "Ages 13+",
+    note: "Solo or team, beginners welcome",
+  },
   { label: "Focus", value: "Web, mobile, and AI" },
 ];
 
@@ -145,7 +154,8 @@ const tracks = [
     title: "AI E-Commerce & Retail Technology",
     detail:
       "Build intelligent shopping platforms that improve product discovery, customer experiences, and online selling.",
-    example: "An AI shopping assistant that recommends products based on customer requirements.",
+    example:
+      "An AI shopping assistant that recommends products based on customer requirements.",
   },
   {
     title: "AI ClimateTech & Sustainability",
@@ -181,26 +191,69 @@ const milestones = [
 ];
 
 const overallWinners = [
-  { place: "1st", title: "Certificate of Excellence", detail: "Best overall project" },
+  {
+    place: "1st",
+    title: "Certificate of Excellence",
+    detail: "Best overall project",
+  },
   { place: "2nd", title: "Certificate of Achievement", detail: "Runner-up" },
   { place: "3rd", title: "Certificate of Merit", detail: "Second runner-up" },
 ];
 
 const specialAwards = [
-  { title: "Best Use of AI", detail: "Smartest, most effective, and most reliable integration of AI" },
-  { title: "Most Creative Idea", detail: "Most original and imaginative concept" },
-  { title: "Best Real-World Impact", detail: "Most meaningful solution to a real-world problem" },
+  {
+    title: "Best Use of AI",
+    detail: "Smartest, most effective, and most reliable integration of AI",
+  },
+  {
+    title: "Most Creative Idea",
+    detail: "Most original and imaginative concept",
+  },
+  {
+    title: "Best Real-World Impact",
+    detail: "Most meaningful solution to a real-world problem",
+  },
 ];
 
 const requirements = [
-  { title: "Project name and tagline", detail: "Short name and one-line summary." },
-  { title: "Project description", detail: "Problem solved, target audience, how it works, and how it was built." },
-  { title: "Working project", detail: "Live demo link (web or app) or a downloadable build judges can test." },
-  { title: "Demo video, 3 min max", detail: "Public YouTube or Vimeo video showing the problem, live product, and build." },
-  { title: "Public code repository", detail: "GitHub (or similar) repo with a README explaining how to run it locally." },
-  { title: "How you used AI", detail: "AI models, APIs, or tools used and the role AI plays (also evaluated for Best Use of AI)." },
-  { title: "Tech stack", detail: "Languages, frameworks, databases, and cloud/API services used." },
-  { title: "Screenshots", detail: "At least 2 clear screenshots or UI captures of the working project." },
+  {
+    title: "Project name and tagline",
+    detail: "Short name and one-line summary.",
+  },
+  {
+    title: "Project description",
+    detail:
+      "Problem solved, target audience, how it works, and how it was built.",
+  },
+  {
+    title: "Working project",
+    detail:
+      "Live demo link (web or app) or a downloadable build judges can test.",
+  },
+  {
+    title: "Demo video, 3 min max",
+    detail:
+      "Public YouTube or Vimeo video showing the problem, live product, and build.",
+  },
+  {
+    title: "Public code repository",
+    detail:
+      "GitHub (or similar) repo with a README explaining how to run it locally.",
+  },
+  {
+    title: "How you used AI",
+    detail:
+      "AI models, APIs, or tools used and the role AI plays (also evaluated for Best Use of AI).",
+  },
+  {
+    title: "Tech stack",
+    detail: "Languages, frameworks, databases, and cloud/API services used.",
+  },
+  {
+    title: "Screenshots",
+    detail:
+      "At least 2 clear screenshots or UI captures of the working project.",
+  },
 ];
 
 const rules = [
@@ -211,11 +264,30 @@ const rules = [
 ];
 
 const criteria = [
-  { title: "Innovation & creativity", detail: "Originality, fresh approach, and clear differentiation from existing tools." },
-  { title: "Use of AI", detail: "How central and effective AI is. Surface-level AI add-ons score lower." },
-  { title: "Technical execution", detail: "Working prototype, clean code, sensible stack, and reliability." },
-  { title: "Real-world impact", detail: "Clear target user, practical utility, and potential beyond the event." },
-  { title: "Presentation & documentation", detail: "Clarity of demo video, Devpost description, README, and screenshots." },
+  {
+    title: "Innovation & creativity",
+    detail:
+      "Originality, fresh approach, and clear differentiation from existing tools.",
+  },
+  {
+    title: "Use of AI",
+    detail:
+      "How central and effective AI is. Surface-level AI add-ons score lower.",
+  },
+  {
+    title: "Technical execution",
+    detail: "Working prototype, clean code, sensible stack, and reliability.",
+  },
+  {
+    title: "Real-world impact",
+    detail:
+      "Clear target user, practical utility, and potential beyond the event.",
+  },
+  {
+    title: "Presentation & documentation",
+    detail:
+      "Clarity of demo video, Devpost description, README, and screenshots.",
+  },
 ];
 
 const team = [
@@ -259,10 +331,15 @@ const initials = (name) =>
 function Heading({ id, title, text }) {
   return (
     <div className="max-w-2xl">
-      <h2 id={id} className={`${sora.className} text-2xl font-extrabold tracking-tight text-white sm:text-3xl`}>
+      <h2
+        id={id}
+        className={`${sora.className} text-2xl font-extrabold tracking-tight text-white sm:text-3xl`}
+      >
         {title}
       </h2>
-      {text ? <p className="mt-2 text-base leading-relaxed text-slate-400">{text}</p> : null}
+      {text ? (
+        <p className="mt-2 text-base leading-relaxed text-slate-400">{text}</p>
+      ) : null}
     </div>
   );
 }
@@ -274,7 +351,9 @@ const focus =
 
 export default function HackathonPage() {
   return (
-    <div className={`${inter.className} overflow-x-hidden bg-slate-900 text-white`}>
+    <div
+      className={`${inter.className} overflow-x-hidden bg-slate-900 text-white`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -305,9 +384,10 @@ export default function HackathonPage() {
               className="motion-safe:animate-fade-rise mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
               style={{ animationDelay: "240ms" }}
             >
-              Turn an idea into a working AI-powered product in one week—from autonomous agents and
-              climate or retail tools to everyday web and mobile apps. Any language, framework, or
-              AI model is welcome, solo or in a team.
+              Turn an idea into a working AI-powered product in one week—from
+              autonomous agents and climate or retail tools to everyday web and
+              mobile apps. Any language, framework, or AI model is welcome, solo
+              or in a team.
             </p>
 
             <div
@@ -344,14 +424,17 @@ export default function HackathonPage() {
                 ["#judging", "Judging"],
                 ["#team", "Team"],
               ].map(([href, label]) => (
-                <a key={href} href={href} className={`${focus} rounded underline-offset-4 hover:text-cyan-400 hover:underline`}>
+                <a
+                  key={href}
+                  href={href}
+                  className={`${focus} rounded underline-offset-4 hover:text-cyan-400 hover:underline`}
+                >
                   {label}
                 </a>
               ))}
             </nav>
           </div>
 
-          {/* At-a-glance panel: countdown + key facts together */}
           <aside
             aria-label="At a glance"
             className="motion-safe:animate-fade-rise rounded-2xl border border-slate-700/70 bg-slate-800/50 p-5 sm:p-6"
@@ -359,12 +442,22 @@ export default function HackathonPage() {
           >
             <Countdown />
             <dl className="mt-6 divide-y divide-slate-700/60 border-t border-slate-700/60">
+              <ParticipantCount />
               {facts.map((fact) => (
-                <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3 sm:grid-cols-[7.5rem_1fr]">
+                <div
+                  key={fact.label}
+                  className="grid grid-cols-[6.5rem_1fr] gap-3 py-3 sm:grid-cols-[7.5rem_1fr]"
+                >
                   <dt className="text-sm text-slate-400">{fact.label}</dt>
                   <dd>
-                    <p className="text-sm font-semibold text-white">{fact.value}</p>
-                    {fact.note ? <p className="mt-0.5 text-sm text-slate-400">{fact.note}</p> : null}
+                    <p className="text-sm font-semibold text-white">
+                      {fact.value}
+                    </p>
+                    {fact.note ? (
+                      <p className="mt-0.5 text-sm text-slate-400">
+                        {fact.note}
+                      </p>
+                    ) : null}
                   </dd>
                 </div>
               ))}
@@ -383,9 +476,18 @@ export default function HackathonPage() {
           />
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {tracks.map((t) => (
-              <div key={t.title} className="rounded-2xl border border-slate-800 bg-slate-800/30 p-5">
-                <h3 className={`${sora.className} text-base font-bold text-white`}>{t.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{t.detail}</p>
+              <div
+                key={t.title}
+                className="rounded-2xl border border-slate-800 bg-slate-800/30 p-5"
+              >
+                <h3
+                  className={`${sora.className} text-base font-bold text-white`}
+                >
+                  {t.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  {t.detail}
+                </p>
                 <p className="mt-3 text-xs leading-relaxed text-cyan-300/90">
                   <span className="font-semibold">Example:</span> {t.example}
                 </p>
@@ -398,10 +500,17 @@ export default function HackathonPage() {
       {/* Schedule: a real sequence, so it gets a timeline */}
       <section id="schedule" aria-labelledby="schedule-h" className={section}>
         <div className={wrap}>
-          <Heading id="schedule-h" title="Schedule" text="All times are 9:00 PM PKT (UTC+5)." />
+          <Heading
+            id="schedule-h"
+            title="Schedule"
+            text="All times are 9:00 PM PKT (UTC+5)."
+          />
           <ol className="mt-10 grid gap-0 md:grid-cols-4">
             {milestones.map((m, i) => (
-              <li key={m.label} className="relative flex gap-4 pb-8 last:pb-0 md:block md:pb-0 md:pr-6">
+              <li
+                key={m.label}
+                className="relative flex gap-4 pb-8 last:pb-0 md:block md:pb-0 md:pr-6"
+              >
                 {/* connector */}
                 {i < milestones.length - 1 ? (
                   <span
@@ -412,14 +521,20 @@ export default function HackathonPage() {
                 <span
                   aria-hidden="true"
                   className={`relative z-10 mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 md:mt-0 ${
-                    m.key ? "border-cyan-400 bg-cyan-400" : "border-slate-600 bg-slate-900"
+                    m.key
+                      ? "border-cyan-400 bg-cyan-400"
+                      : "border-slate-600 bg-slate-900"
                   }`}
                 />
                 <div className="md:mt-4">
-                  <p className={`${sora.className} text-lg font-bold ${m.key ? "text-cyan-300" : "text-white"}`}>
+                  <p
+                    className={`${sora.className} text-lg font-bold ${m.key ? "text-cyan-300" : "text-white"}`}
+                  >
                     {m.date}
                   </p>
-                  <p className="mt-0.5 text-sm font-medium text-slate-200">{m.label}</p>
+                  <p className="mt-0.5 text-sm font-medium text-slate-200">
+                    {m.label}
+                  </p>
                   <p className="mt-0.5 text-sm text-slate-400">{m.time}</p>
                 </div>
               </li>
@@ -440,30 +555,52 @@ export default function HackathonPage() {
           <div className="mt-10 grid gap-4 md:grid-cols-5">
             <div className="rounded-2xl border border-cyan-500/40 bg-cyan-500/10 p-6 md:col-span-3 md:p-8">
               <Award className="text-cyan-400" size={28} aria-hidden="true" />
-              <p className={`${sora.className} mt-6 text-5xl font-extrabold text-white sm:text-6xl`}>
+              <p
+                className={`${sora.className} mt-6 text-5xl font-extrabold text-white sm:text-6xl`}
+              >
                 {overallWinners[0].place}
               </p>
-              <h3 className={`${sora.className} mt-3 text-xl font-bold text-cyan-200`}>
+              <h3
+                className={`${sora.className} mt-3 text-xl font-bold text-cyan-200`}
+              >
                 {overallWinners[0].title}
               </h3>
               <p className="mt-1 text-slate-300">{overallWinners[0].detail}</p>
             </div>
             <div className="grid gap-4 md:col-span-2">
               {overallWinners.slice(1).map((p) => (
-                <div key={p.place} className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-5">
-                  <p className={`${sora.className} text-3xl font-extrabold text-white`}>{p.place}</p>
-                  <h3 className={`${sora.className} mt-1 text-base font-bold text-slate-100`}>{p.title}</h3>
+                <div
+                  key={p.place}
+                  className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-5"
+                >
+                  <p
+                    className={`${sora.className} text-3xl font-extrabold text-white`}
+                  >
+                    {p.place}
+                  </p>
+                  <h3
+                    className={`${sora.className} mt-1 text-base font-bold text-slate-100`}
+                  >
+                    {p.title}
+                  </h3>
                   <p className="mt-0.5 text-sm text-slate-400">{p.detail}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <h3 className={`${sora.className} mt-12 text-lg font-bold`}>Special category awards</h3>
+          <h3 className={`${sora.className} mt-12 text-lg font-bold`}>
+            Special category awards
+          </h3>
           <ul className="mt-3 divide-y divide-slate-800 border-y border-slate-800">
             {specialAwards.map((a) => (
-              <li key={a.title} className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
-                <p className={`${sora.className} font-semibold text-white`}>{a.title}</p>
+              <li
+                key={a.title}
+                className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6"
+              >
+                <p className={`${sora.className} font-semibold text-white`}>
+                  {a.title}
+                </p>
                 <p className="text-slate-400">{a.detail}</p>
               </li>
             ))}
@@ -474,7 +611,11 @@ export default function HackathonPage() {
       {/* Requirements: a checklist, not numbered steps */}
       <section id="requirements" aria-labelledby="req-h" className={section}>
         <div className={wrap}>
-          <Heading id="req-h" title="What to submit" text="Every entry needs all eight items." />
+          <Heading
+            id="req-h"
+            title="What to submit"
+            text="Every entry needs all eight items."
+          />
 
           <p className="mt-6 inline-flex flex-wrap items-center gap-x-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-sm text-cyan-100">
             <span className="font-semibold">Deadline:</span>
@@ -492,18 +633,25 @@ export default function HackathonPage() {
                 </span>
                 <div>
                   <h3 className="font-semibold text-white">{r.title}</h3>
-                  <p className="mt-0.5 text-sm leading-relaxed text-slate-400">{r.detail}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-slate-400">
+                    {r.detail}
+                  </p>
                 </div>
               </li>
             ))}
           </ul>
 
           <div className="mt-10 rounded-2xl border border-slate-700/70 bg-slate-800/40 p-5 sm:p-6">
-            <h3 className={`${sora.className} text-lg font-bold`}>Core rules</h3>
+            <h3 className={`${sora.className} text-lg font-bold`}>
+              Core rules
+            </h3>
             <ul className="mt-3 grid gap-2 text-slate-300 sm:grid-cols-2 sm:gap-x-8">
               {rules.map((rule) => (
                 <li key={rule} className="flex gap-2.5 text-sm leading-relaxed">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400"
+                  />
                   {rule}
                 </li>
               ))}
@@ -518,8 +666,13 @@ export default function HackathonPage() {
           <Heading id="judging-h" title="How projects are judged" />
           <dl className="mt-8 divide-y divide-slate-800 border-y border-slate-800">
             {criteria.map((c) => (
-              <div key={c.title} className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
-                <dt className={`${sora.className} font-semibold text-white`}>{c.title}</dt>
+              <div
+                key={c.title}
+                className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6"
+              >
+                <dt className={`${sora.className} font-semibold text-white`}>
+                  {c.title}
+                </dt>
                 <dd className="text-slate-400">{c.detail}</dd>
               </div>
             ))}
@@ -533,7 +686,10 @@ export default function HackathonPage() {
           <Heading id="team-h" title="Organizing team" />
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {team.map((p) => (
-              <li key={p.name} className="flex gap-4 rounded-2xl border border-slate-800 bg-slate-800/30 p-5">
+              <li
+                key={p.name}
+                className="flex gap-4 rounded-2xl border border-slate-800 bg-slate-800/30 p-5"
+              >
                 <span
                   aria-hidden="true"
                   className={`${sora.className} flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cyan-600/15 text-sm font-bold text-cyan-300 ring-1 ring-cyan-600/30`}
@@ -541,7 +697,9 @@ export default function HackathonPage() {
                   {initials(p.name)}
                 </span>
                 <div className="min-w-0">
-                  <h3 className={`${sora.className} font-bold leading-snug`}>{p.name}</h3>
+                  <h3 className={`${sora.className} font-bold leading-snug`}>
+                    {p.name}
+                  </h3>
                   <p className="mt-1.5 flex flex-wrap gap-1.5">
                     {p.roles.map((r) => (
                       <span
@@ -556,7 +714,9 @@ export default function HackathonPage() {
                       </span>
                     ))}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{p.bio}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                    {p.bio}
+                  </p>
                   {p.href ? (
                     <a
                       href={p.href}
@@ -580,11 +740,15 @@ export default function HackathonPage() {
         <div className={wrap}>
           <div className="grid gap-8 rounded-3xl border border-cyan-500/20 bg-slate-800/50 p-6 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div>
-              <h2 id="join-h" className={`${sora.className} text-2xl font-extrabold sm:text-3xl`}>
+              <h2
+                id="join-h"
+                className={`${sora.className} text-2xl font-extrabold sm:text-3xl`}
+              >
                 Register for Innovation AI
               </h2>
               <p className="mt-2 max-w-lg text-slate-400">
-                Ship a working AI product between January 15 and January 22, 2027.
+                Ship a working AI product between January 15 and January 22,
+                2027.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -607,14 +771,28 @@ export default function HackathonPage() {
 
             <ul className="space-y-3 text-sm text-slate-300 lg:border-l lg:border-slate-700/70 lg:pl-8">
               <li>
-                <a href="mailto:buttnetworksofficial@gmail.com" className={`${focus} inline-flex items-center gap-3 break-all rounded hover:text-cyan-400`}>
-                  <Mail size={16} className="shrink-0 text-cyan-400" aria-hidden="true" />
+                <a
+                  href="mailto:buttnetworksofficial@gmail.com"
+                  className={`${focus} inline-flex items-center gap-3 break-all rounded hover:text-cyan-400`}
+                >
+                  <Mail
+                    size={16}
+                    className="shrink-0 text-cyan-400"
+                    aria-hidden="true"
+                  />
                   buttnetworksofficial@gmail.com
                 </a>
               </li>
               <li>
-                <a href="tel:+923004907243" className={`${focus} inline-flex items-center gap-3 rounded hover:text-cyan-400`}>
-                  <Phone size={16} className="shrink-0 text-cyan-400" aria-hidden="true" />
+                <a
+                  href="tel:+923004907243"
+                  className={`${focus} inline-flex items-center gap-3 rounded hover:text-cyan-400`}
+                >
+                  <Phone
+                    size={16}
+                    className="shrink-0 text-cyan-400"
+                    aria-hidden="true"
+                  />
                   +92 300 4907243
                 </a>
               </li>
@@ -625,7 +803,11 @@ export default function HackathonPage() {
                   rel="noopener noreferrer"
                   className={`${focus} inline-flex items-center gap-3 rounded hover:text-cyan-400`}
                 >
-                  <Globe size={16} className="shrink-0 text-cyan-400" aria-hidden="true" />
+                  <Globe
+                    size={16}
+                    className="shrink-0 text-cyan-400"
+                    aria-hidden="true"
+                  />
                   @buttnetworks on Instagram
                 </a>
               </li>

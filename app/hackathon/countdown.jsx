@@ -51,7 +51,11 @@ export default function Countdown() {
       </p>
 
       {closed ? null : (
-        <div className="mt-3 grid grid-cols-4 gap-2" role="timer" aria-label={label}>
+        <div
+          className="mt-3 grid grid-cols-4 gap-2"
+          role="timer"
+          aria-label={label}
+        >
           {(now === null
             ? [["days"], ["hours"], ["min"], ["sec"]]
             : split(target - now)
