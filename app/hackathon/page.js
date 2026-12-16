@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Sora, Inter } from "next/font/google";
 import { Award, Check, ExternalLink, Globe, Mail, Phone } from "lucide-react";
 import Countdown from "./countdown.jsx";
-import ParticipantCount from "./participant-count.jsx";
 const sora = Sora({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -442,7 +441,7 @@ export default function HackathonPage() {
           >
             <Countdown />
             <dl className="mt-6 divide-y divide-slate-700/60 border-t border-slate-700/60">
-              <ParticipantCount />
+
               {facts.map((fact) => (
                 <div
                   key={fact.label}
