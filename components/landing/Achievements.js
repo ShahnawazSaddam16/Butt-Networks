@@ -24,6 +24,19 @@ const stats = [
   { icon: BadgeCheck, value: 5, suffix: '+', label: 'Service Lines Mastered' },
 ];
 
+const certificates = [
+  {
+    name: 'Shahnawaz Saddam Butt',
+    src: '/certificate.png',
+    alt: 'USAII Global AI Hackathon 2026 High School finalist certificate for Shahnawaz Saddam Butt',
+  },
+  {
+    name: 'Wahb Amir',
+    src: '/wahb-usaii-certificate.png',
+    alt: 'USAII Global AI Hackathon 2026 High School finalist certificate for Wahb Amir',
+  },
+];
+
 const useCountUp = (end, inView, duration = 1600) => {
   const [value, setValue] = useState(0);
 
@@ -116,50 +129,77 @@ const Achievements = () => {
           </h2>
 
           <p className='text-slate-400 text-base max-w-xl leading-relaxed'>
-            Every project ships end-to-end, personally engineered, and backed by
-            real client outcomes, not vanity metrics.
+            Our work is delivered end-to-end and backed by real client outcomes
+            and recognition from the USAII Global AI Hackathon.
           </p>
         </div>
 
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 items-center'>
-          {/* Left: stats */}
-          <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
+        <div className='grid grid-cols-1 gap-14'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5'>
             {stats.map((stat, i) => (
               <StatCard key={stat.label} stat={stat} inView={inView} delay={i * 120} />
             ))}
           </div>
 
-          {/* Right: certificate */}
-          <div
-            className={`flex justify-center transition-all duration-1000 ease-out ${
-              inView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-            }`}
-            style={{ transitionDelay: '200ms' }}
-          >
-            <div className='relative group w-full max-w-md'>
-              <div className='absolute -inset-1 rounded-2xl bg-gradient-to-br from-cyan-600/40 via-cyan-600/0 to-cyan-600/40 blur-xl opacity-40 group-hover:opacity-70 transition-opacity duration-500' />
-
-              <div className='relative bg-slate-800/40 border border-slate-800 group-hover:border-cyan-600/50 rounded-2xl p-4 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:[transform:perspective(1000px)_rotateX(2deg)_rotateY(-2deg)]'>
-                <div className='absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-cyan-500/60 rounded-tl-md' />
-                <div className='absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-cyan-500/60 rounded-tr-md' />
-                <div className='absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-cyan-500/60 rounded-bl-md' />
-                <div className='absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-cyan-500/60 rounded-br-md' />
-
-                <Image
-                  src='/certificate.png'
-                  alt='Certificate awarded to Shahnawaz Saddam Butt'
-                  width={848}
-                  height={600}
-                  className='w-full h-auto rounded-lg object-cover'
-                />
-             <a href='/certificate.png' download>
-              <button className='mt-1 block m-auto bg-slate-900/40 border-slate-800
-                border px-6 py-1 hover:border-cyan-600 rounded-[10px]'><Download /></button>
-            </a>
-              </div>
-              <p className='text-slate-500 text-xs italic text-center mt-4'>
-                Certified &amp; personally earned by Shahnawaz Saddam Butt.
+          <div className='grid gap-6'>
+            <div className='text-center'>
+              <h3 className={`${sora.className} text-xl font-bold text-white sm:text-2xl`}>
+                USAII Global AI Hackathon Finalists
+              </h3>
+              <p className='mt-2 text-sm text-slate-400'>
+                Both co-founders advanced to the High School finalist round in 2026.
               </p>
+            </div>
+
+            <div className='grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6'>
+              {certificates.map((certificate, index) => (
+                <article
+                  key={certificate.name}
+                  className={`group rounded-2xl border border-slate-800 bg-slate-800/40 p-3 transition-all duration-700 ease-out hover:-translate-y-1 hover:border-cyan-600/50 sm:p-5 ${
+                    inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                  }`}
+                  style={{ transitionDelay: `${200 + index * 120}ms` }}
+                >
+                  <div className='mb-3 flex flex-col items-start gap-2 sm:mb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between'>
+                    <div>
+                      <h3 className={`${sora.className} text-base font-bold text-white sm:text-lg`}>
+                        {certificate.name}
+                      </h3>
+                      <p className='mt-1 text-sm text-slate-400'>
+                        USAII Global AI Hackathon 2026
+                      </p>
+                    </div>
+                    <span className='rounded-full border border-cyan-600/30 bg-cyan-600/10 px-3 py-1 text-xs font-medium text-cyan-300'>
+                      High School Finalist
+                    </span>
+                  </div>
+                  <a
+                    href={certificate.src}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label={`View full-size certificate for ${certificate.name}`}
+                    className='block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400'
+                  >
+                    <Image
+                      src={certificate.src}
+                      alt={certificate.alt}
+                      width={848}
+                      height={600}
+                      sizes='(max-width: 767px) calc(100vw - 4.5rem), 50vw'
+                      className='h-auto w-full rounded-lg border border-slate-700'
+                    />
+                  </a>
+                  <a
+                    href={certificate.src}
+                    download
+                    aria-label={`Download certificate for ${certificate.name}`}
+                    className='mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-700 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-600 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:mt-4 sm:w-auto'
+                  >
+                    <Download size={16} aria-hidden='true' />
+                    Download certificate
+                  </a>
+                </article>
+              ))}
             </div>
           </div>
         </div>
