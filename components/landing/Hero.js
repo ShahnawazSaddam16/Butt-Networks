@@ -85,7 +85,11 @@ const Hero = () => {
         </p>
 
         <p className='text-slate-500 text-sm italic'>
-          Founded and personally engineered end-to-end by Shahnawaz Saddam Butt.
+          Butt Networks is co-founded by{' '}
+          <Link href='/about' className='text-cyan-400 hover:text-cyan-300'>
+            Shahnawaz Saddam Butt and Wahb Amir
+          </Link>
+          .
         </p>
 
         <div className='flex flex-col sm:flex-row items-center gap-4 pt-2'>
@@ -107,8 +111,8 @@ const Hero = () => {
 
         <div className='w-full grid grid-cols-1 sm:grid-cols-3 gap-6 pt-16 border-t border-slate-800 mt-8'>
           <div className='flex flex-col items-center gap-1'>
-            <span className={`${sora.className} text-2xl font-bold text-cyan-400`}>1</span>
-            <span className='text-slate-400 text-sm'>Founder, Full Control</span>
+            <span className={`${sora.className} text-2xl font-bold text-cyan-400`}>2</span>
+            <span className='text-slate-400 text-sm'>Co-Founders</span>
           </div>
           <div className='flex flex-col items-center gap-1'>
             <span className={`${sora.className} text-2xl font-bold text-cyan-400`}>5+</span>

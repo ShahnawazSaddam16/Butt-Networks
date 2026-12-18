@@ -19,8 +19,11 @@ const geistMono = Geist_Mono({
 const siteUrl = "https://buttnetworks.com";
 const siteTitle = "Butt Networks | Custom Web & Mobile App Development Agency";
 const siteDescription =
-  "Butt Networks builds high-performance Next.js websites, SaaS platforms, and AI-enabled dashboards. Explore featured work such as Resume-AI, ValueMax, URL Shortener, and Zehna Portfolio.";
+  "Butt Networks is co-founded by Shahnawaz Saddam Butt and Wahb Amir. We build high-performance websites, SaaS platforms, and AI-powered products.";
 const featuredProjects = projects.slice(0, 5);
+const organizationId = `${siteUrl}/#organization`;
+const shahnawazPersonId = "https://shahnawaz.buttnetworks.com/#person";
+const wahbPersonId = "https://wahb.buttnetworks.com/#person";
 const itemListElement = featuredProjects.map((project, index) => ({
   "@type": "ListItem",
   position: index + 1,
@@ -39,6 +42,9 @@ export const metadata = {
   keywords: [
     "Butt Networks",
     "Shahnawaz Saddam",
+    "Wahb Amir",
+    "Wahb Amir Butt Networks",
+    "Butt Networks co-founders",
     "Web Development Pakistan",
     "Next.js Agency",
     "SaaS Development",
@@ -51,7 +57,11 @@ export const metadata = {
     "Client Portal",
   ],
   authors: [
-    { name: "Shahnawaz Saddam", url: "https://shahnawaz.buttnetworks.com" },
+    {
+      name: "Shahnawaz Saddam Butt",
+      url: "https://shahnawaz.buttnetworks.com",
+    },
+    { name: "Wahb Amir", url: "https://wahb.buttnetworks.com/" },
   ],
   creator: "Butt Networks",
   publisher: "Butt Networks",
@@ -81,9 +91,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Butt Networks | Digital Solutions Agency",
-    description:
-      "High-performance web apps and dashboards built with Next.js and Tailwind CSS.",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/favicon.png"],
   },
   robots: {
@@ -108,20 +117,42 @@ const jsonLd = {
       name: "Butt Networks",
       url: "https://buttnetworks.com",
       logo: "https://buttnetworks.com/butt.png",
-      sameAs: ["https://github.com/ShahanwazSaddam144"],
+      sameAs: ["https://github.com/ShahnawazSaddam16"],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "technical support",
         url: "https://buttnetworks.com/Contact",
       },
-      founders: [
-        {
-          "@type": "Person",
-          name: "Shahnawaz Saddam",
-          url: "https://shahnawaz.buttnetworks.com",
-          sameAs: ["https://github.com/ShahanwazSaddam144"],
-        },
+      founder: [
+        { "@id": shahnawazPersonId },
+        { "@id": wahbPersonId },
       ],
+    },
+    {
+      "@type": "Person",
+      "@id": shahnawazPersonId,
+      name: "Shahnawaz Saddam Butt",
+      url: "https://shahnawaz.buttnetworks.com/",
+      image: `${siteUrl}/shahnawaz.jpeg`,
+      jobTitle: ["Co-Founder", "Chief Executive Officer"],
+      sameAs: ["https://github.com/ShahnawazSaddam16"],
+      worksFor: { "@id": organizationId },
+    },
+    {
+      "@type": "Person",
+      "@id": wahbPersonId,
+      name: "Wahb Amir",
+      url: "https://wahb.buttnetworks.com/",
+      image: `${siteUrl}/wahb-amir.png`,
+      description:
+        "Co-founder of Butt Networks and a full-stack and AI engineer building production-ready web applications and intelligent systems.",
+      jobTitle: ["Co-Founder", "Full-Stack Engineer", "AI Developer"],
+      sameAs: [
+        "https://wahb.buttnetworks.com/",
+        "https://github.com/wahb-amir",
+        "https://www.linkedin.com/in/wahb-amir",
+      ],
+      worksFor: { "@id": organizationId },
     },
     {
       "@type": "WebSite",
@@ -155,7 +186,9 @@ export default function RootLayout({ children }) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link

@@ -116,7 +116,7 @@ const Technologies = () => {
           <p className='text-slate-400 text-base md:text-lg max-w-2xl leading-relaxed'>
             Every project runs on Next.js for the frontend, Supabase for the backend and data layer,
             and Groq when a product needs real-time AI. It is a stack chosen for speed, reliability,
-            and how fast one founder can move without cutting corners.
+            and how quickly our co-founding team can deliver without cutting corners.
           </p>
         </div>
 
