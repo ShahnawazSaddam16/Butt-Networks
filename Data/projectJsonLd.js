@@ -78,7 +78,6 @@ export const projectsJsonLd = {
       itemListElement: projects.map((project, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: projectPageUrl(project),
         item: { "@id": `${projectPageUrl(project)}#project` },
       })),
     },
