@@ -67,7 +67,7 @@ export function JoinCta() {
                 className={`${focus} inline-flex items-center gap-3 rounded hover:text-cyan-400`}
               >
                 <Globe size={16} className={iconCls} aria-hidden="true" />
-                @buttnetworks on Instagram
+                @innovationaihackathon on Instagram
               </a>
             </li>
           </ul>

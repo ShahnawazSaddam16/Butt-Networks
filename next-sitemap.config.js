@@ -4,6 +4,7 @@ module.exports = {
   generateRobotsTxt: true,
   changefreq: "daily",
   priority: 0.8,
+  autoLastmod: false,
   sitemapSize: 5000,
   generateIndexSitemap: true,
 

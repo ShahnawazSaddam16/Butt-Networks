@@ -71,7 +71,6 @@ export const metadata = {
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
-    apple: "/favicon/apple-touch-icon.png",
   },
   openGraph: {
     title: siteTitle,
@@ -81,8 +80,8 @@ export const metadata = {
     images: [
       {
         url: "/favicon.png",
-        width: 1200,
-        height: 630,
+        width: 1024,
+        height: 1024,
         alt: "Butt Networks - Professional Web Development",
       },
     ],
@@ -116,12 +115,12 @@ const jsonLd = {
       "@id": "https://buttnetworks.com/#organization",
       name: "Butt Networks",
       url: "https://buttnetworks.com",
-      logo: "https://buttnetworks.com/butt.png",
+      logo: `${siteUrl}/favicon.png`,
       sameAs: ["https://github.com/ShahnawazSaddam16"],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "technical support",
-        url: "https://buttnetworks.com/Contact",
+        url: `${siteUrl}/contact`,
       },
       founder: [
         { "@id": shahnawazPersonId },
@@ -190,25 +189,6 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <link rel="icon" href="/favicon.png" type="image/png" />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/favicon/apple-touch-icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/favicon/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon/favicon-16x16.png"
-        />
-        <link rel="manifest" href="/favicon/site.webmanifest" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

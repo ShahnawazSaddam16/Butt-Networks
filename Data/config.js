@@ -6,5 +6,5 @@ export const contact = {
   email: "buttnetworksofficial@gmail.com",
   phone: "+92 300 4907243",
   phoneHref: "tel:+923004907243",
-  instagram: "https://instagram.com/buttnetworks",
+  instagram: "https://www.instagram.com/innovationaihackathon/",
 };
