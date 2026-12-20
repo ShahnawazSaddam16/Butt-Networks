@@ -1,0 +1,17 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hackathon.buttnetworks.com"
+        }
+      ],
+      "destination": "https://buttnetworks.com/hackathon",
+      "permanent": true
+    }
+  ]
+}
