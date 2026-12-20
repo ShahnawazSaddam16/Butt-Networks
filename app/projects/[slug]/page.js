@@ -25,6 +25,8 @@ import "swiper/css/pagination";
 import "swiper/css/effect-fade";
 
 import { projects } from "../../../Data/projectsData";
+import { createProjectJsonLd } from "@/Data/projectJsonLd";
+import { JsonLd } from "@/components/JsonLd";
 
 const statusConfig = {
   Completed: { dot: "#22c55e", bg: "rgba(34,197,94,0.12)", color: "#86efac" },
@@ -214,6 +216,7 @@ export default function ProjectDetailPage({ params }) {
 
   return (
     <>
+      <JsonLd data={createProjectJsonLd(project)} />
       <style>{`
         .detail-swiper .swiper-button-next,
         .detail-swiper .swiper-button-prev {

@@ -7,8 +7,9 @@ import React, { useEffect } from 'react'
 import Projects from '../projects/[slug]/Projects';
 import WhatWeFix from '@/components/landing/WhatWeFix';
 import Services from '@/components/landing/Services';
-import Header from '@/components/landing/Header';
 import Testimonials from '@/components/landing/Testimonials';
+import { JsonLd } from '@/components/JsonLd';
+import { projectsJsonLd } from '@/Data/projectJsonLd';
 
 const Home = () => {
   useEffect(() => {
@@ -32,6 +33,7 @@ const Home = () => {
 
   return (
     <>
+    <JsonLd data={projectsJsonLd} />
     <Hero />
     <Technologies />
     <Achievements />

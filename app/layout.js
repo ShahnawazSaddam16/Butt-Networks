@@ -2,7 +2,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/App-Shell/Navbar";
 import Footer from "@/components/App-Shell/Footer";
-import { projects } from "../Data/projectsData";
 import Chatbot from "@/components/App-Shell/Chatbot";
 import Header from "@/components/landing/Header";
 
@@ -19,18 +18,10 @@ const geistMono = Geist_Mono({
 const siteUrl = "https://buttnetworks.com";
 const siteTitle = "Butt Networks | Custom Web & Mobile App Development Agency";
 const siteDescription =
-  "Butt Networks is co-founded by Shahnawaz Saddam Butt and Wahb Amir. We build high-performance websites, SaaS platforms, and AI-powered products.";
-const featuredProjects = projects.slice(0, 5);
+  "Founded by Shahnawaz Saddam Butt and co-founded by Wahb Amir, Butt Networks builds high-performance websites, SaaS platforms, and AI-powered products.";
 const organizationId = `${siteUrl}/#organization`;
 const shahnawazPersonId = "https://shahnawaz.buttnetworks.com/#person";
 const wahbPersonId = "https://wahb.buttnetworks.com/#person";
-const itemListElement = featuredProjects.map((project, index) => ({
-  "@type": "ListItem",
-  position: index + 1,
-  url: project.demoLink,
-  name: project.Heading,
-  description: project.description?.slice(0, 160) || project.Text,
-}));
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -133,7 +124,7 @@ const jsonLd = {
       name: "Shahnawaz Saddam Butt",
       url: "https://shahnawaz.buttnetworks.com/",
       image: `${siteUrl}/shahnawaz.jpeg`,
-      jobTitle: ["Co-Founder", "Chief Executive Officer"],
+      jobTitle: ["Founder", "Chief Executive Officer"],
       sameAs: ["https://github.com/ShahnawazSaddam16"],
       worksFor: { "@id": organizationId },
     },
@@ -167,14 +158,8 @@ const jsonLd = {
       name: "Butt Networks Client Portal",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web browser",
+      creator: { "@id": shahnawazPersonId },
       publisher: { "@id": "https://buttnetworks.com/#organization" },
-    },
-    {
-      "@type": "ItemList",
-      name: "Our Featured Projects",
-      description:
-        "A collection of high-end digital products developed by Butt Networks.",
-      itemListElement,
     },
   ],
 };

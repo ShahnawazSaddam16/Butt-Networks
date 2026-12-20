@@ -107,16 +107,6 @@ const Footer = () => {
                 <FaWhatsapp size={16} className='text-cyan-400' />
                 +92 300 4907243
               </a>
-
-              <a
-                href='https://instagram.com/buttnetworks'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='flex items-center gap-3 text-sm text-slate-400 hover:text-cyan-400 transition-colors duration-200'
-              >
-                <FaInstagram size={16} className='text-cyan-400' />
-                @buttnetworks
-              </a>
             </div>
           </div>
         </div>
@@ -126,7 +116,7 @@ const Footer = () => {
             © {new Date().getFullYear()} Butt Networks. All rights reserved.
           </p>
           <p className='text-xs text-slate-500'>
-            Built and maintained by <span className='text-cyan-400'>Shahnawaz Saddam Butt</span>
+            Built and maintained by <span className='text-cyan-400'>Shahnawaz Saddam Butt & Wahb Amir</span>
           </p>
         </div>
       </div>

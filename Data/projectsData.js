@@ -110,7 +110,7 @@ export const projects = [
       "Next.js",
       "Tailwind CSS",
     ],
-    author: "Shahnawaz Saddam Butt",
+    author: "Shahnawaz Saddam Butt & Wahb Amir",
     email: "shahnawazsaddamb@gmail.com",
     startDate: "Mar 1, 2024",
     endDate: "Mar 20, 2024",

@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Co-Founders",
+  title: "Founder & Co-Founder",
   description:
-    "Meet Shahnawaz Saddam Butt and Wahb Amir, co-founders of Butt Networks, building full-stack web products and AI-powered systems.",
+    "Meet Shahnawaz Saddam Butt, founder and CEO, and Wahb Amir, co-founder of Butt Networks, building full-stack web products and AI-powered systems.",
   keywords: [
     "Wahb Amir",
     "Wahb Amir co-founder",
@@ -19,9 +19,9 @@ export const metadata = {
     canonical: "/about",
   },
   openGraph: {
-    title: "Meet the Co-Founders | Butt Networks",
+    title: "Meet the Founder and Co-Founder | Butt Networks",
     description:
-      "Meet Shahnawaz Saddam Butt and Wahb Amir, co-founders of Butt Networks.",
+      "Meet Shahnawaz Saddam Butt, founder and CEO, and Wahb Amir, co-founder of Butt Networks.",
     url: "/about",
     siteName: "Butt Networks",
     type: "website",
@@ -34,9 +34,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meet the Co-Founders | Butt Networks",
+    title: "Meet the Founder and Co-Founder | Butt Networks",
     description:
-      "Meet Shahnawaz Saddam Butt and Wahb Amir, co-founders of Butt Networks.",
+      "Meet Shahnawaz Saddam Butt, founder and CEO, and Wahb Amir, co-founder of Butt Networks.",
     images: ["/wahb-amir.png"],
   },
 };
