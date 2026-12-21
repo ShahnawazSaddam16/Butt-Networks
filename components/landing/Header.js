@@ -5,48 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 
-const AUTO_DISMISS_MS = 7000;
-
-function useAnnouncement(storageKeys, enabled) {
-  const [phase, setPhase] = useState("hidden");
-  const hideTimer = React.useRef(null);
-  const removeTimer = React.useRef(null);
-
-  const clearTimers = () => {
-    clearTimeout(hideTimer.current);
-    clearTimeout(removeTimer.current);
-  };
-
-  const dismiss = () => {
-    clearTimers();
-    storageKeys.forEach((key) => localStorage.setItem(key, "true"));
-    setPhase((current) => (current === "hidden" ? "hidden" : "out"));
-    removeTimer.current = setTimeout(() => setPhase("hidden"), 280);
-  };
-
-  useEffect(() => {
-    if (!enabled) return undefined;
-    if (storageKeys.some((key) => localStorage.getItem(key) === "true")) return undefined;
-
-    const startTimer = setTimeout(() => setPhase("in"), 0);
-    hideTimer.current = setTimeout(() => {
-      storageKeys.forEach((key) => localStorage.setItem(key, "true"));
-      setPhase("out");
-    }, AUTO_DISMISS_MS);
-    removeTimer.current = setTimeout(() => setPhase("hidden"), AUTO_DISMISS_MS + 320);
-
-    return () => {
-      clearTimeout(startTimer);
-      clearTimers();
-    };
-  }, [storageKeys, enabled]);
-
-  return { phase, dismiss };
-}
+const ROTATE_MS = 7000;
+const EXIT_MS = 280;
+const AUTH_ROUTES = ["/auth", "/login", "/signup", "/register", "/sign-in", "/sign-up", "/forgot-password", "/reset-password"];
+const STORAGE_KEYS = {
+  reelo: "reelo-header-closed",
+  hackathon: "innovation-ai-header-closed",
+};
 
 function AnnouncementPill({ phase, onDismiss, label, accent, children }) {
-  if (phase === "hidden") return null;
-
   return (
     <div
       className={`pointer-events-auto flex items-center gap-2 rounded-full border bg-slate-950/90 px-2.5 py-1.5 shadow-lg shadow-black/30 backdrop-blur-md ${
@@ -69,48 +36,87 @@ function AnnouncementPill({ phase, onDismiss, label, accent, children }) {
 
 export default function Header() {
   const pathname = usePathname();
-  const hackathonKeys = React.useMemo(
-    () => ["innovation-ai-header-dismissed", "innovation-ai-banner-dismissed"],
-    []
-  );
-  const reeloKeys = React.useMemo(() => ["reelo-header-dismissed"], []);
-  const hackathon = useAnnouncement(hackathonKeys, pathname !== "/hackathon");
-  const reelo = useAnnouncement(reeloKeys, true);
-  const showHackathon = pathname !== "/hackathon";
+  const [dismissed, setDismissed] = useState(null);
+  const [index, setIndex] = useState(0);
+  const [phase, setPhase] = useState("in");
 
-  if ((!showHackathon || hackathon.phase === "hidden") && reelo.phase === "hidden") {
-    return null;
-  }
+  const isAuthPage = AUTH_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+
+  const visible =
+    dismissed === null || isAuthPage
+      ? []
+      : ["reelo", "hackathon"].filter(
+          (id) => !dismissed.includes(id) && !(id === "hackathon" && pathname === "/hackathon")
+        );
+  const count = visible.length;
+  const current = count ? visible[index % count] : null;
+
+  useEffect(() => {
+    const loadTimer = setTimeout(() => {
+      setDismissed(Object.keys(STORAGE_KEYS).filter((id) => localStorage.getItem(STORAGE_KEYS[id]) === "true"));
+    }, 0);
+    return () => clearTimeout(loadTimer);
+  }, []);
+
+  useEffect(() => {
+    if (count < 2) return undefined;
+    let swapTimer;
+    const interval = setInterval(() => {
+      setPhase("out");
+      swapTimer = setTimeout(() => {
+        setIndex((value) => value + 1);
+        setPhase("in");
+      }, EXIT_MS);
+    }, ROTATE_MS);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(swapTimer);
+      setPhase("in");
+    };
+  }, [count]);
+
+  const dismiss = (id) => {
+    localStorage.setItem(STORAGE_KEYS[id], "true");
+    setPhase("out");
+    setTimeout(() => {
+      setDismissed((list) => [...list, id]);
+      setIndex(0);
+      setPhase("in");
+    }, EXIT_MS);
+  };
+
+  if (!current) return null;
 
   return (
-    <div className="pointer-events-none fixed bottom-4 left-3 z-40 w-[min(100%-5.75rem,28rem)] sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2">
-      <div className="flex flex-col gap-2">
-        {showHackathon ? (
-          <AnnouncementPill
-            phase={hackathon.phase}
-            onDismiss={hackathon.dismiss}
-            label="Dismiss hackathon announcement"
-            accent="border-cyan-500/35"
-          >
-            <Link href="/hackathon" className="font-medium text-white hover:text-cyan-300">
-              Innovation AI
-            </Link>
-            <span className="text-slate-400"> · Jan 15–22 · </span>
-            <a
-              href="https://innovation-ai.devpost.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-cyan-400 hover:text-cyan-300"
-            >
-              Register
-              <ArrowRight className="ml-0.5 inline h-3 w-3" />
-            </a>
-          </AnnouncementPill>
-        ) : null}
-
+    <div className="pointer-events-none fixed left-1/2 top-24 z-[60] w-[min(100%-1.5rem,28rem)] -translate-x-1/2">
+      {current === "hackathon" ? (
         <AnnouncementPill
-          phase={reelo.phase}
-          onDismiss={reelo.dismiss}
+          key="hackathon"
+          phase={phase}
+          onDismiss={() => dismiss("hackathon")}
+          label="Dismiss hackathon announcement"
+          accent="border-cyan-500/35"
+        >
+          <Link href="/hackathon" className="font-medium text-white hover:text-cyan-300">
+            Innovation AI
+          </Link>
+          <span className="text-slate-400"> · Jan 15–22 · </span>
+          <a
+            href="https://innovation-ai.devpost.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-cyan-400 hover:text-cyan-300"
+          >
+            Register
+            <ArrowRight className="ml-0.5 inline h-3 w-3" />
+          </a>
+        </AnnouncementPill>
+      ) : (
+        <AnnouncementPill
+          key="reelo"
+          phase={phase}
+          onDismiss={() => dismiss("reelo")}
           label="Dismiss announcement"
           accent="border-purple-500/35"
         >
@@ -125,7 +131,7 @@ export default function Header() {
             <ArrowRight className="ml-0.5 inline h-3 w-3" />
           </a>
         </AnnouncementPill>
-      </div>
+      )}
     </div>
   );
 }
