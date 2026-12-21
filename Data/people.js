@@ -46,7 +46,7 @@ export const people = [
     roles:["Judge"],
     photo:"/hackathon/sathyanarayanan-judge.webp",
     bio:"Health Data Analyst, Oklahoma State University",
-    href:"http://www.linkedin.com/in/shrieraam"
+    href:"https://www.linkedin.com/in/shrieraam"
   },
   {
     id:"wenqing-li",
@@ -54,7 +54,7 @@ export const people = [
     roles:["Judge"],
     photo:"/hackathon/Weixin-judge2.webp",
     bio:"School-based clinical social worker, APA Family Support Services, San Francisco, U.S.",
-    href:"www.linkedin.com/in/wenqing-emily-l-54b1b2259"
+    href:"https://www.linkedin.com/in/wenqing-emily-l-54b1b2259"
   }
   // Add more judges here: { id, name, roles: ["Judge"], photo, bio, href }
 ];
