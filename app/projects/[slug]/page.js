@@ -212,6 +212,7 @@ export default function ProjectDetailPage({ params }) {
   const images = project.gallery?.length ? project.gallery : [project.image];
   const isReelo = project.slug === "reelo-app";
   const isSpeechAnalyzer = project.slug === "speech-analyzer";
+  const isFitPath = project.slug === "fitpath-app";
   const useContainImage = isReelo || isFitPath || isSpeechAnalyzer
 
   return (
