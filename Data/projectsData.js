@@ -336,10 +336,10 @@ export const projects = [
   description:
     "Speech Analyzer is a full-stack mobile application that helps users practice and improve their speaking skills. Users can sign in, upload voice or video recordings of their speeches, revisit them in their speech history, and chat with an AI assistant that answers improvement questions and helps generate speeches. Built with a modern mobile-first interface, Speech Analyzer focuses on making speech practice simple and accessible.",
   demoLink: "https://7dish70hhldpcvsw.public.blob.vercel-storage.com/speech-analyzer.apk",
-  image: "/ProjectImages/SpeechAnalyzer/image1.jpeg",
+  image: "/ProjectImages/Speech-Analyzer/image1.jpeg",
   gallery: [
-    "/ProjectImages/SpeechAnalyzer/image1.jpeg",
-    "/ProjectImages/SpeechAnalyzer/image2.jpeg",
+    "/ProjectImages/Speech-Analyzer/image2.jpeg",
+    "/ProjectImages/Speech-Analyzer/image3.jpeg",
   ],
   technologies: [
     "React Native",

@@ -211,8 +211,8 @@ export default function ProjectDetailPage({ params }) {
   const status = statusConfig[project.status] || statusConfig.default;
   const images = project.gallery?.length ? project.gallery : [project.image];
   const isReelo = project.slug === "reelo-app";
-  const isFitPath = project.slug === "fitpath-app";
-  const useContainImage = isReelo || isFitPath;
+  const isSpeechAnalyzer = project.slug === "speech-analyzer";
+  const useContainImage = isReelo || isFitPath || isSpeechAnalyzer
 
   return (
     <>

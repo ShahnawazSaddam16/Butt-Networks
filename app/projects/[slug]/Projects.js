@@ -172,7 +172,8 @@ function ProjectCard({ project, index }) {
   const isActive = isMobile ? false : hovered;
   const isReelo = project.slug === "reelo-app";
   const isFitPath = project.slug === "fitpath-app";
-  const useContainImage = isReelo || isFitPath;
+  const isSpeechAnalyzer = project.slug === "speech-analyzer";
+  const useContainImage = isReelo || isFitPath || isSpeechAnalyzer;
 
   return (
     <div
