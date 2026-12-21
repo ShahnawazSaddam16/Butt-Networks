@@ -329,4 +329,54 @@ export const projects = [
   ],
 },
 
+{
+  slug: "speech-analyzer",
+  Heading: "Speech Analyzer",
+  Text: "A full-stack mobile app for uploading voice and video speeches, reviewing speech history, and improving speaking skills with an AI assistant.",
+  description:
+    "Speech Analyzer is a full-stack mobile application that helps users practice and improve their speaking skills. Users can sign in, upload voice or video recordings of their speeches, revisit them in their speech history, and chat with an AI assistant that answers improvement questions and helps generate speeches. Built with a modern mobile-first interface, Speech Analyzer focuses on making speech practice simple and accessible.",
+  demoLink: "https://7dish70hhldpcvsw.public.blob.vercel-storage.com/speech-analyzer.apk",
+  image: "/ProjectImages/SpeechAnalyzer/image1.jpeg",
+  gallery: [
+    "/ProjectImages/SpeechAnalyzer/image1.jpeg",
+    "/ProjectImages/SpeechAnalyzer/image2.jpeg",
+  ],
+  technologies: [
+    "React Native",
+    "Native Wind",
+    "Groq",
+    "Node.Js",
+    "Express.Js",
+    "MonogDB",
+    "Cloudniary"
+  ],
+  author: "Shahnawaz Saddam Butt",
+  email: "shahnawazsaddamb@gmail.com",
+  startDate: "",
+  endDate: "",
+  status: "In Progress",
+  role: "Full Stack Developer",
+  category: "AI Speech Coaching App",
+  features: [
+    "Secure user authentication",
+    "Upload voice recordings of speeches",
+    "Upload video recordings of speeches",
+    "View speech history",
+    "Ask an AI assistant questions about improving your speaking",
+    "Generate speeches with the AI assistant",
+  ],
+  challenges: [
+    "Handling voice and video uploads from a React Native app",
+    "Storing and managing media files with Cloudinary",
+    "Integrating an AI assistant for speaking guidance and speech generation",
+    "Creating a smooth and responsive mobile experience",
+  ],
+  outcomes: [
+    "Working voice and video speech upload system",
+    "Speech history for revisiting past recordings",
+    "AI assistant for improvement help and speech generation",
+    "Responsive and modern mobile interface backed by a full-stack backend",
+  ],
+},
+
 ];

@@ -32,6 +32,11 @@ const projectTypes = {
     applicationCategory: "SocialNetworkingApplication",
     operatingSystem: "Android",
   },
+  "speech-analyzer": {
+    type: "MobileApplication",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Android, iOS",
+  },
 };
 
 function projectPageUrl(project) {
@@ -39,7 +44,7 @@ function projectPageUrl(project) {
 }
 
 function projectEntity(project, description) {
-  const config = projectTypes[project.slug];
+  const config = projectTypes[project.slug] ?? { type: "SoftwareApplication" };
   const creators =
     project.slug === "portfolio-website"
       ? [{ "@id": shahnawazId }, { "@id": wahbId }]
